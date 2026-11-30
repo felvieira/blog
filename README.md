@@ -13,6 +13,7 @@ Eu mando texto ou assunto pro Claude → ele gera HTML + imagens (via skill 17 f
 ## Posts
 
 <!-- BLOG_INDEX_START -->
+- **2026-11-30** — [7 ferramentas de IA e desenvolvimento que entraram no meu radar](posts/2026-11-30-7-ferramentas-de-ia-e-desenvolvimento-que-entraram-no-meu-radar.html) (🇧🇷 PT)
 - **2026-11-27** — [O orçamento invisível dos agentes de IA: contexto, tempo e risco](posts/2026-11-27-orcamento-invisivel-agentes-ia-contexto-tempo-risco.html) (🇧🇷 PT)
 - **2026-11-23** — [Agentes de IA não precisam de mais ferramentas](posts/2026-11-23-agentes-ia-contratos-ferramentas-claros.html) (🇧🇷 PT)
 - **2026-11-13** — [Agentes de IA com freio de mão: como desenhar aprovações antes da ação](posts/2026-11-13-agentes-de-ia-com-freio-de-mao-aprovacoes-antes-da-acao.html) (🇧🇷 PT)
