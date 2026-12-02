@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{const t=localStorage.getItem("felvieira-blog-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
+<title>Agentes de IA precisam de uma fonte única para ferramentas e skills — felvieira's blog</title>
+<meta name="description" content="Quando ferramentas e instruções se separam, o agente aprende uma versão velha do sistema. Uma fonte única reduz drift, confusão e autorização escondida.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../assets/css/post.css">
+<!-- SEO_START -->
+<link rel="canonical" href="https://felvieira.github.io/blog/posts/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia.html">
+<meta name="author" content="Felipe Vieira">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="felvieira&#39;s blog">
+<meta property="og:title" content="Agentes de IA precisam de uma fonte única para ferramentas e skills">
+<meta property="og:description" content="Quando ferramentas e instruções se separam, o agente aprende uma versão velha do sistema. Uma fonte única reduz drift, confusão e autorização escondida.">
+<meta property="og:url" content="https://felvieira.github.io/blog/posts/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agentes de IA precisam de uma fonte única para ferramentas e skills">
+<meta name="twitter:description" content="Quando ferramentas e instruções se separam, o agente aprende uma versão velha do sistema. Uma fonte única reduz drift, confusão e autorização escondida.">
+<meta property="og:image" content="https://felvieira.github.io/blog/assets/images/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia-cover.png">
+<meta property="og:image:alt" content="Agentes de IA precisam de uma fonte única para ferramentas e skills">
+<meta name="twitter:image" content="https://felvieira.github.io/blog/assets/images/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia-cover.png">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:author" content="https://links.felvieira.com.br/@felvieira.dev">
+<link rel="sitemap" type="application/xml" href="https://felvieira.github.io/blog/sitemap.xml">
+<meta name="google-adsense-account" content="ca-pub-7742549245155822">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://felvieira.github.io/blog/posts/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia.html#article","mainEntityOfPage":"https://felvieira.github.io/blog/posts/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia.html","url":"https://felvieira.github.io/blog/posts/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia.html","headline":"Agentes de IA precisam de uma fonte única para ferramentas e skills","description":"Quando ferramentas e instruções se separam, o agente aprende uma versão velha do sistema. Uma fonte única reduz drift, confusão e autorização escondida.","inLanguage":"pt-BR","datePublished":"2026-12-02","author":{"@type":"Person","name":"Felipe Vieira","url":"https://links.felvieira.com.br/@felvieira.dev"},"image":["https://felvieira.github.io/blog/assets/images/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia-cover.png"],"isPartOf":{"@id":"https://felvieira.github.io/blog/#blog"}}</script>
+<script src="../assets/js/ads.js" defer></script>
+<!-- SEO_END -->
+</head>
+<body>
+<nav class="top" google-side-rail-overlap="false">
+  <a class="brand" href="../">felvieira's blog</a>
+  <a href="https://github.com/felvieira" style="margin-left:auto">GitHub</a>
+  <a class="nav-cta" href="https://github.com/felvieira/claude-skills-fv">Dev Team Kit</a>
+  <div class="theme-switch" role="group" aria-label="Escolher tema">
+    <button type="button" data-theme-choice="light">Claro</button>
+    <button type="button" data-theme-choice="dark">Escuro</button>
+  </div>
+</nav>
+
+<main class="wrap" google-side-rail-overlap="false">
+  <h1>Agentes de IA precisam de uma fonte única para ferramentas e skills</h1>
+  <p class="meta">
+    <span class="author">Felipe Vieira</span>
+    <span>2 de dezembro de 2026</span>
+    <span class="tag">🇧🇷 Português</span>
+    <span class="tag">7 min de leitura</span>
+  </p>
+
+  <img src="../assets/images/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia-cover.png" alt="Agentes de IA precisam de uma fonte única para ferramentas e skills — capa" width="1200" height="675" fetchpriority="high" style="width:100%; height:auto; border-radius:8px; margin: 24px 0 32px; border: 1px solid var(--border)">
+
+  <article>
+<p>Um agente de IA pode ter acesso à ferramenta certa e, ainda assim, aprender a usá-la errado. Isso acontece quando a descrição da ferramenta mora em um lugar e a instrução que ensina seu uso mora em outro.</p>
+
+<p>De um lado, existe o servidor MCP, com nomes, parâmetros, permissões e respostas. Do outro, existe a <em>skill</em>, com contexto, exemplos, limites e sequência de ações. Quando esses dois elementos evoluem separadamente, o agente passa a operar sobre duas versões do mesmo sistema.</p>
+
+<p>Esse desvio costuma começar pequeno. Um parâmetro muda de nome. Uma ferramenta deixa de aceitar determinado formato. Uma autorização passa a exigir uma política adicional. A documentação continua ensinando o caminho antigo, enquanto a interface executa outro.</p>
+
+<p>Para uma pessoa, isso parece uma documentação desatualizada. Para um agente, é pior: a instrução desatualizada pode ser executada com convicção, repetidamente e em escala.</p>
+
+<h2>Fonte única não significa colocar tudo no mesmo arquivo</h2>
+
+<p>Fonte única de verdade não quer dizer transformar código, documentação, política e testes em um arquivo gigante. Quer dizer que esses elementos devem nascer de um contrato comum, com uma versão identificável e um processo claro de publicação.</p>
+
+<p>O contrato precisa responder, no mínimo:</p>
+
+<ul>
+<li>qual ferramenta existe;</li>
+<li>quais entradas ela aceita;</li>
+<li>qual resultado produz;</li>
+<li>quais erros pode retornar;</li>
+<li>qual autorização exige;</li>
+<li>em que ordem deve ser chamada;</li>
+<li>quais ações continuam proibidas, mesmo quando a chamada funciona.</li>
+</ul>
+
+<p>A ferramenta pode continuar implementada em um servidor. A <em>skill</em> pode continuar escrita em outro formato. O ponto é não permitir que cada uma mantenha sua própria interpretação manual da interface.</p>
+
+<p>Uma mudança no contrato deveria atualizar, junto, a descrição exposta ao agente, os exemplos da <em>skill</em>, os testes e as políticas relevantes. Se a equipe precisa lembrar de atualizar quatro cópias diferentes, a arquitetura já depende demais de disciplina humana.</p>
+
+<p><img src="../assets/images/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia-1-contrato-duplicado.png" alt="Instruções duplicadas se afastam das ferramentas e criam versões desencontradas do mesmo sistema" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>O problema não é apenas documentação velha</h2>
+
+<p>Instrução separada também cria uma falsa sensação de segurança. Uma equipe pode esconder uma ferramenta de escrita da lista visível do MCP e concluir que o agente não consegue escrever. Mas ocultar uma ferramenta não é o mesmo que revogar uma capacidade.</p>
+
+<p>André Lindenberg descreveu esse caso em uma publicação sobre o Omnigraph. Segundo ele, uma configuração escondia ferramentas de escrita do MCP, mas a mesma credencial ainda podia escrever por HTTP. A versão 0.15 removeu essa configuração e deixou a autorização para políticas Cedar. <a href="https://www.linkedin.com/posts/alindnbrg_knowledgegraphs-aiagents-mcp-share-7527050320301101056-w0jL/">Leia a publicação de André Lindenberg sobre o caso do Omnigraph</a>.</p>
+
+<p>A lição aqui é maior que o produto citado. A lista de ferramentas é uma visão da capacidade, não necessariamente a fronteira da capacidade. Se a <em>skill</em> ensina que “essa operação não existe”, mas outra rota aceita a mesma credencial, o agente recebeu uma instrução incompleta sobre o sistema.</p>
+
+<p>Fonte única ajuda a expor esse problema porque reúne interface e autoridade no mesmo mapa. A descrição da ferramenta deve indicar que a operação existe. A política deve indicar quem pode executá-la. O teste deve verificar que a combinação realmente bloqueia ou permite a ação esperada.</p>
+
+<p>Essas responsabilidades continuam diferentes. A <em>skill</em> não substitui autorização. Uma política Cedar não ensina o agente a escolher parâmetros. O servidor não deveria ser tratado como documentação. Cada camada precisa cumprir seu papel, mas todas devem apontar para o mesmo contrato.</p>
+
+<h2>O ganho prático de entregar ferramenta e instrução juntas</h2>
+
+<p>Há uma solução simples para parte do problema: distribuir a ferramenta e a instrução como partes do mesmo artefato de implantação.</p>
+
+<p>Em outra publicação, André Lindenberg afirmou que o FastMCP 4.2, uma estrutura Python para servidores MCP, também pode servir a <em>skill</em> que explica as ferramentas. A publicação menciona 28 mil estrelas e licença Apache-2.0. <a href="https://www.linkedin.com/posts/alindnbrg_mcp-agentskills-aiagents-share-7527384471013105664-XB5n/">Veja a publicação de André Lindenberg sobre FastMCP 4.2 e <em>skills</em></a>.</p>
+
+<p>O valor dessa abordagem não está em um número de popularidade nem em uma promessa de automação completa. Está em reduzir a distância entre os dois elementos. O mesmo processo de implantação pode publicar a ferramenta, a instrução, a versão e os metadados que explicam a compatibilidade entre eles.</p>
+
+<p>Imagine uma ferramenta chamada <code>criar_relatorio</code>. A versão antiga aceitava <code>periodo</code> como texto. A nova exige um objeto com datas inicial e final. Se a <em>skill</em> acompanhar o servidor, o agente recebe a explicação nova junto com a interface nova. Se a implantação falhar, os dois elementos falham juntos, em vez de deixar uma ferramenta atualizada ao lado de instruções antigas.</p>
+
+<p>Isso não exige que toda empresa adote um framework específico. Exige um vínculo verificável. Pode ser uma versão compartilhada, um pacote único, um manifesto de compatibilidade ou uma etapa de implantação que recuse publicar a ferramenta sem sua <em>skill</em> correspondente.</p>
+
+<p>O formato é secundário. A propriedade importante é esta: não deve existir uma versão oficial da ferramenta e outra versão oficial da instrução.</p>
+
+<p><img src="../assets/images/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia-2-deploy-conjunto.png" alt="Ferramenta e skill seguem juntas no mesmo deploy para manter contrato e instrução compatíveis" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>Fonte única também precisa de testes contra o mundo real</h2>
+
+<p>Mesmo quando ferramenta e <em>skill</em> são publicadas juntas, o agente ainda pode aprender uma abstração que não corresponde ao ambiente real.</p>
+
+<p>André Lindenberg descreveu o AWS Emulator como uma cópia local das APIs da AWS para agentes de programação testarem sem uma conta AWS. Segundo a publicação, agentes corrigiram testes até que passassem na AWS real. A própria descrição do projeto, porém, ainda lista comportamentos diferentes da AWS. <a href="https://www.linkedin.com/posts/alindnbrg_aiagents-aws-codingagents-share-7526985945179430913-ybcj/">Leia a publicação de André Lindenberg sobre o AWS Emulator</a>.</p>
+
+<p>Esse exemplo mostra um limite importante da fonte única. Um emulador pode ser uma fonte operacional conveniente para desenvolvimento, mas não é automaticamente a fonte definitiva do comportamento externo. A interface local pode aceitar algo que a nuvem rejeita. Pode devolver um erro diferente. Pode omitir uma restrição de serviço.</p>
+
+<p>O agente precisa aprender duas coisas ao mesmo tempo: como chamar a ferramenta e onde a simulação deixa de ser confiável. Essa limitação deve aparecer na <em>skill</em>, nos testes e na observabilidade. Esconder a diferença cria uma cópia confortável, não uma representação fiel.</p>
+
+<p>O teste mais útil, nesse caso, não pergunta apenas se a chamada local passou. Ele compara cenários relevantes com o ambiente real, registra divergências e impede que a documentação prometa equivalência que o sistema não entrega.</p>
+
+<h2>Como evitar duas versões do mesmo sistema</h2>
+
+<ol>
+<li><strong>Defina contrato antes de escrever instrução.</strong> Registre nomes, entradas, saídas, erros e limites em uma representação canônica.</li>
+<li><strong>Gere descrições quando possível.</strong> Reduza texto manual duplicado entre esquema da ferramenta, documentação e <em>skill</em>.</li>
+<li><strong>Versione interface e instrução juntas.</strong> Uma <em>skill</em> deve declarar com qual versão de ferramenta é compatível.</li>
+<li><strong>Teste exemplos da <em>skill</em> como chamadas reais.</strong> Exemplo que não executa é apenas texto plausível.</li>
+<li><strong>Teste autorização por outro caminho.</strong> Verifique MCP, HTTP e qualquer rota que use a mesma credencial.</li>
+<li><strong>Registre limitações do ambiente.</strong> Emuladores, camadas de compatibilidade e dados sintéticos precisam declarar diferenças observadas.</li>
+<li><strong>Observe chamadas recusadas e inesperadas.</strong> O agente pode seguir a instrução correta e ainda escolher uma ação ruim.</li>
+<li><strong>Mantenha revisão humana para ações de impacto.</strong> Fonte única reduz confusão, mas não transforma decisão automatizada em decisão segura.</li>
+</ol>
+
+<p><img src="../assets/images/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia-3-limites-e-revisao.png" alt="Fonte única organiza o sistema, mas autorização, testes, observabilidade e revisão humana continuam necessários" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>O que a fonte única não resolve</h2>
+
+<p>Uma fonte única não corrige uma política permissiva. Se o contrato diz que determinada operação exige aprovação, mas a credencial permite executá-la diretamente, o problema está na autorização.</p>
+
+<p>Também não substitui testes. Um contrato pode descrever uma resposta errada com grande consistência. Uma <em>skill</em> pode orientar o agente para uma sequência perigosa. Centralizar o erro apenas torna o erro mais fácil de distribuir.</p>
+
+<p>Observabilidade continua necessária. Sem registros de chamadas, decisões, recusas e efeitos, a equipe não consegue saber se o agente seguiu a instrução, encontrou uma exceção ou descobriu uma rota que ninguém documentou.</p>
+
+<p>Revisão humana também continua necessária quando a ação altera dados, envia mensagens, movimenta dinheiro, publica conteúdo ou afeta terceiros. O objetivo não é remover julgamento. É impedir que julgamento seja desperdiçado reconciliando documentação contraditória.</p>
+
+<p>A melhor fonte única de verdade não é um arquivo central venerado pela equipe. É um contrato vivo, versionado, testado e publicado junto com aquilo que ensina seu uso. Quando a ferramenta muda, a instrução muda. Quando a autorização muda, os exemplos e os testes denunciam a mudança. Quando o ambiente simulado diverge do real, a diferença aparece antes de chegar ao usuário.</p>
+
+<p>Agentes confiáveis não precisam apenas de mais ferramentas. Precisam encontrar uma versão coerente do sistema que devem operar.</p>
+
+  </article>
+
+  <section class="share-block">
+    <p class="share-label">📣 Gostou? Compartilha no LinkedIn</p>
+    <p class="share-hook">Ferramentas e instruções desencontradas fazem agentes operarem sobre versões diferentes do mesmo sistema. Uma fonte única reduz drift, mas não substitui autorização, testes e revisão humana.</p>
+    <div class="share-actions">
+      <button type="button" class="copy-share">📋 Copiar resumo e link</button>
+      <a class="share-linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">in Abrir LinkedIn</a>
+    </div>
+    <div class="share-text">Ferramentas e instruções desencontradas fazem agentes operarem sobre versões diferentes do mesmo sistema. Uma fonte única reduz drift, mas não substitui autorização, testes e revisão humana.
+
+Leia o post completo: https://felvieira.github.io/blog/posts/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia.html</div>
+  </section>
+
+  <footer class="post">
+    <span>2 de dezembro de 2026</span>
+    <span><a href="../">Todos os artigos</a> · <a href="https://links.felvieira.com.br/@felvieira.dev">Meus links</a></span>
+  </footer>
+</main>
+<script src="../assets/js/share.js"></script>
+</body>
+</html>
