@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{const t=localStorage.getItem("felvieira-blog-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
+<title>O que um emulador local ensina sobre testar agentes de programação — felvieira's blog</title>
+<meta name="description" content="Testar agentes contra serviços de nuvem sem depender de uma conta real parece simples, mas revela uma diferença importante entre imitar respostas e reproduzir comportamentos.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../assets/css/post.css">
+<!-- SEO_START -->
+<link rel="canonical" href="https://felvieira.github.io/blog/posts/2026-12-07-emulador-local-testar-agentes-programacao.html">
+<meta name="author" content="Felipe Vieira">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="felvieira&#39;s blog">
+<meta property="og:title" content="O que um emulador local ensina sobre testar agentes de programação">
+<meta property="og:description" content="Testar agentes contra serviços de nuvem sem depender de uma conta real parece simples, mas revela uma diferença importante entre imitar respostas e reproduzir comportamentos.">
+<meta property="og:url" content="https://felvieira.github.io/blog/posts/2026-12-07-emulador-local-testar-agentes-programacao.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="O que um emulador local ensina sobre testar agentes de programação">
+<meta name="twitter:description" content="Testar agentes contra serviços de nuvem sem depender de uma conta real parece simples, mas revela uma diferença importante entre imitar respostas e reproduzir comportamentos.">
+<meta property="og:image" content="https://felvieira.github.io/blog/assets/images/2026-12-07-emulador-local-testar-agentes-programacao-cover.png">
+<meta property="og:image:alt" content="O que um emulador local ensina sobre testar agentes de programação">
+<meta name="twitter:image" content="https://felvieira.github.io/blog/assets/images/2026-12-07-emulador-local-testar-agentes-programacao-cover.png">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="https://links.felvieira.com.br/@felvieira.dev">
+<link rel="sitemap" type="application/xml" href="https://felvieira.github.io/blog/sitemap.xml">
+<meta name="google-adsense-account" content="ca-pub-7742549245155822">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://felvieira.github.io/blog/posts/2026-12-07-emulador-local-testar-agentes-programacao.html#article","mainEntityOfPage":"https://felvieira.github.io/blog/posts/2026-12-07-emulador-local-testar-agentes-programacao.html","url":"https://felvieira.github.io/blog/posts/2026-12-07-emulador-local-testar-agentes-programacao.html","headline":"O que um emulador local ensina sobre testar agentes de programação","description":"Testar agentes contra serviços de nuvem sem depender de uma conta real parece simples, mas revela uma diferença importante entre imitar respostas e reproduzir comportamentos.","inLanguage":"pt-BR","datePublished":"2026-12-07","author":{"@type":"Person","name":"Felipe Vieira","url":"https://links.felvieira.com.br/@felvieira.dev"},"image":["https://felvieira.github.io/blog/assets/images/2026-12-07-emulador-local-testar-agentes-programacao-cover.png"],"isPartOf":{"@id":"https://felvieira.github.io/blog/#blog"}}</script>
+<script src="../assets/js/ads.js" defer></script>
+<!-- SEO_END -->
+</head>
+<body>
+<nav class="top" google-side-rail-overlap="false">
+  <a class="brand" href="../">felvieira's blog</a>
+  <a href="https://github.com/felvieira" style="margin-left:auto">GitHub</a>
+  <a class="nav-cta" href="https://github.com/felvieira/claude-skills-fv">Dev Team Kit</a>
+  <div class="theme-switch" role="group" aria-label="Escolher tema">
+    <button type="button" data-theme-choice="light">Claro</button>
+    <button type="button" data-theme-choice="dark">Escuro</button>
+  </div>
+</nav>
+
+<main class="wrap" google-side-rail-overlap="false">
+  <h1>O que um emulador local ensina sobre testar agentes de programação</h1>
+  <p class="meta">
+    <span class="author">Felipe Vieira</span>
+    <span>7 de dezembro de 2026</span>
+    <span class="tag">🇧🇷 Português</span>
+    <span class="tag">7 min de leitura</span>
+  </p>
+
+  <img src="../assets/images/2026-12-07-emulador-local-testar-agentes-programacao-cover.png" alt="O que um emulador local ensina sobre testar agentes de programação — capa" width="1200" height="675" fetchpriority="high" style="width:100%; height:auto; border-radius:8px; margin: 24px 0 32px; border: 1px solid var(--border)">
+
+  <article>
+<p>Testar um agente de programação contra uma API de nuvem costuma começar com uma escolha prática: usar um serviço remoto, com todos os custos e dependências envolvidos, ou criar uma versão local que responda rápido. Parece apenas uma decisão de velocidade. Não é.</p>
+
+<p>Quando existe uma cópia local das APIs da AWS, a equipe muda o tipo de pergunta que consegue fazer. Em vez de perguntar somente se o código do agente produz uma resposta esperada, passa a investigar se ele reage a estados, sequências e falhas parecidos com os do serviço real.</p>
+
+<p>Essa diferença importa porque agentes não escrevem apenas funções isoladas. Eles interpretam respostas, tomam decisões, repetem operações, corrigem testes e tentam entender contratos que nem sempre estão documentados por completo. Um teste superficial pode aprovar um agente que falha assim que encontra uma variação de comportamento.</p>
+
+<h2>Quando o serviço deixa de ser uma caixa-preta remota</h2>
+
+<p>Uma API de nuvem remota concentra duas coisas no mesmo lugar: o comportamento do serviço e o custo de observá-lo. Cada chamada depende de uma conta real, de credenciais, de permissões, de disponibilidade e de um ambiente que pode mudar enquanto o teste acontece.</p>
+
+<p>Uma cópia local separa essas preocupações. O agente pode testar muitas vezes, falhar sem medo e repetir o mesmo cenário com mais controle. Isso não torna o serviço local automaticamente fiel. Torna o experimento mais acessível, mais rápido de ajustar e mais fácil de comparar.</p>
+
+<p>A primeira comparação útil é com um <em>mock</em>. Um mock responde ao que o teste programou para ele responder. Se o teste espera um objeto com determinados campos, o mock pode devolver exatamente esse objeto. Ele é excelente para isolar uma função e verificar se o código do agente trata uma resposta conhecida.</p>
+
+<p>O problema aparece quando o teste precisa de comportamento. Uma API real pode exigir uma sequência de chamadas, manter estado entre operações, rejeitar uma combinação de parâmetros ou devolver um erro que só surge depois de uma tentativa anterior. Um mock pode representar esses casos, mas apenas se alguém tiver previsto cada detalhe.</p>
+
+<p>Uma cópia local das APIs tenta aproximar esse comportamento de forma mais ampla. Ela permite observar relações entre operações, estados e respostas sem depender de uma conta AWS em cada execução. O ganho não está em imitar uma resposta específica. Está em criar um ambiente onde o agente enfrenta uma superfície de programação mais próxima daquela que encontrará fora do laboratório.</p>
+
+<p>A verificação contra a AWS real continua sendo outra categoria. Ela não pergunta se o agente passou por uma reprodução local. Pergunta se o código funciona diante do serviço que realmente receberá as chamadas. Essa é a evidência mais próxima do uso efetivo, mas também é a mais cara, mais lenta e mais difícil de repetir sem preparação.</p>
+
+<p><img src="../assets/images/2026-12-07-emulador-local-testar-agentes-programacao-1-duas-cidades-cloud.png" alt="Duas cidades de nuvem representam o ambiente local e o serviço real sendo comparados" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>O ciclo que transforma falha em evidência</h2>
+
+<p>O valor do AWS Emulator aparece com mais clareza no ciclo completo. Primeiro, o agente recebe um objetivo e tenta produzir código. Depois, encontra um teste que falha. A partir dessa falha, precisa decidir se o problema está na implementação, na interpretação do contrato ou na forma como o teste representa o serviço.</p>
+
+<p>Esse ciclo pode ser organizado em três movimentos:</p>
+
+<ol>
+<li><strong>Falha local:</strong> o agente executa o código contra a cópia local das APIs e recebe uma resposta reproduzível. A equipe observa não apenas que falhou, mas em qual etapa o comportamento esperado deixou de acontecer.</li>
+<li><strong>Correção orientada pelo teste:</strong> o agente ajusta o código, o teste ou ambos. O objetivo não deve ser silenciar a falha. Deve ser explicar por que aquela sequência de operações representa o contrato que se quer preservar.</li>
+<li><strong>Comparação com a AWS real:</strong> o mesmo cenário é executado contra a AWS. A equipe verifica se a correção local também se sustenta fora do ambiente controlado.</li>
+</ol>
+
+<p>Há um detalhe importante nesse processo: o teste local não serve apenas para acelerar a primeira tentativa. Ele também torna visível o raciocínio do agente. Ao corrigir testes até eles passarem contra a AWS real, agentes expõem quais suposições fizeram sobre respostas, estados e erros. O emulador foi desenvolvido para reproduzir esses resultados e permitir que esse aprendizado aconteça de forma repetível.</p>
+
+<p>Isso cria uma espécie de conversa entre o agente e o ambiente. A falha local diz: <em>esta hipótese não explica o comportamento observado aqui</em>. A validação real responde: <em>essa explicação também vale para o serviço original?</em></p>
+
+<p>Sem a etapa local, a equipe pode descobrir o problema apenas depois de uma execução remota, quando separar erro de código, configuração e ambiente fica mais difícil. Sem a etapa real, a equipe pode confundir uma aproximação convincente com compatibilidade comprovada.</p>
+
+<p><img src="../assets/images/2026-12-07-emulador-local-testar-agentes-programacao-2-ponte-de-testes.png" alt="Uma ponte de testes liga o ambiente local à validação no serviço real" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>O limite mais importante: aproximação não é prova</h2>
+
+<p>Todo emulador tem uma fronteira. O projeto do AWS Emulator ainda lista comportamentos que não correspondem à AWS. Essa informação não diminui o valor da ferramenta. Ela define o modo correto de interpretar seus resultados.</p>
+
+<p>Um teste aprovado localmente prova, no máximo, que o código funciona diante do comportamento implementado pelo emulador naquele cenário. Ele pode oferecer evidência forte sobre a lógica do agente, sobre a sequência de chamadas e sobre o tratamento de respostas. Não prova que cada detalhe será igual na AWS.</p>
+
+<p>Essa distinção evita dois erros opostos. O primeiro é tratar qualquer emulador como um mock sem utilidade. O segundo é tratá-lo como uma réplica perfeita e eliminar a validação real. Os dois erros confundem conveniência com evidência.</p>
+
+<p>Na prática, divergências podem aparecer em detalhes que parecem pequenos durante o desenvolvimento:</p>
+
+<ul>
+<li>um campo que existe em uma resposta local, mas tem outra regra no serviço real;</li>
+<li>uma validação que acontece em momento diferente;</li>
+<li>uma sequência aceita localmente, mas rejeitada pela AWS;</li>
+<li>um estado persistente que muda de forma distinta entre operações;</li>
+<li>um erro cuja categoria, mensagem ou momento não coincide.</li>
+</ul>
+
+<p>Para um agente, esses detalhes não são decoração. Eles orientam decisões. O agente pode interpretar um erro como temporário, considerar uma operação segura para repetir ou concluir que determinado recurso já existe. Se a reprodução local simplifica esse comportamento, o teste pode aprovar uma estratégia frágil.</p>
+
+<p>Por isso, prefiro pensar em camadas de confiança. O mock verifica uma unidade pequena. A cópia local verifica uma interação mais rica. A AWS real verifica a compatibilidade com o serviço de destino. Cada camada responde a uma pergunta diferente, e nenhuma substitui completamente as outras.</p>
+
+<p><img src="../assets/images/2026-12-07-emulador-local-testar-agentes-programacao-3-placas-de-divergencia.png" alt="Placas diferentes lembram que o emulador ainda pode divergir do serviço real" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>Um roteiro prático para adotar esse tipo de teste</h2>
+
+<ol>
+<li><strong>Defina o comportamento que importa.</strong> Escreva quais operações, estados, respostas e falhas o agente precisa entender. Não comece pela ferramenta. Comece pelo risco que o teste deve reduzir.</li>
+<li><strong>Separe lógica de integração.</strong> Faça o código do agente manter uma fronteira clara entre decisões internas e chamadas à API. Isso facilita comparar o mesmo cenário localmente e na AWS.</li>
+<li><strong>Use mocks para perguntas pequenas.</strong> Reserve mocks para confirmar tratamento de respostas conhecidas, validações simples e caminhos unitários. Não espere que eles revelem diferenças de estado ou de sequência.</li>
+<li><strong>Use o AWS Emulator para cenários repetidos.</strong> Coloque nele os fluxos que exigem várias operações, correções sucessivas ou estados que precisam ser recriados com frequência.</li>
+<li><strong>Registre a razão de cada correção.</strong> Quando o agente alterar o código após uma falha, preserve a hipótese testada. Um teste que passa sem explicar o comportamento gera pouca evidência.</li>
+<li><strong>Escolha casos para a AWS real.</strong> Não envie tudo indiscriminadamente. Priorize mudanças de alto impacto, comportamentos ainda divergentes e cenários que dependem de regras difíceis de reproduzir.</li>
+<li><strong>Compare resultados, não apenas sucesso.</strong> Observe respostas, erros, ordem das operações e efeitos posteriores. Um resultado final igual pode esconder caminhos diferentes.</li>
+<li><strong>Atualize a fronteira de confiança.</strong> Quando a AWS real revelar uma diferença, transforme essa diferença em um caso local se a ferramenta conseguir representá-la. Quando não conseguir, mantenha o caso como validação obrigatória fora do emulador.</li>
+</ol>
+
+<p>Esse roteiro também melhora a revisão humana. Em vez de perguntar apenas se os testes estão verdes, a equipe consegue perguntar qual camada produziu cada evidência. Um teste local passou porque o agente entendeu o fluxo? Porque o emulador simplificou uma regra? Porque um mock devolveu exatamente o que o teste pediu?</p>
+
+<h2>Quando a evidência local basta</h2>
+
+<p>A evidência local costuma bastar para explorar uma ideia, corrigir um fluxo conhecido, repetir regressões e avaliar como o agente reage a uma sequência controlada. Ela é especialmente útil quando o custo de chamar a AWS real impediria muitas tentativas rápidas.</p>
+
+<p>Ela não basta quando o comportamento pode causar perda de dados, acesso indevido, cobrança inesperada ou uma decisão operacional difícil de reverter. Também não basta quando o próprio projeto informa que há divergências relevantes para o cenário testado.</p>
+
+<p>Minha regra é simples: use a cópia local para aumentar a qualidade do raciocínio e reduzir o desperdício de ciclos. Use a AWS real para decidir se o código está pronto para confiar. O primeiro ambiente aproxima o comportamento. O segundo confirma o comportamento no lugar onde ele realmente importa.</p>
+
+<p>O maior ensinamento de um emulador local, portanto, não é que podemos abandonar a nuvem durante os testes. É que podemos construir uma escada de evidências. Cada degrau torna o agente mais preparado, mas só o último permite dizer que a integração sobreviveu ao serviço real.</p>
+
+  </article>
+
+  <section class="share-block">
+    <p class="share-label">📣 Gostou? Compartilha no LinkedIn</p>
+    <p class="share-hook">Testar agentes contra serviços de nuvem sem depender de uma conta real parece simples, mas revela uma diferença importante entre imitar respostas e reproduzir comportamentos.</p>
+    <div class="share-actions">
+      <button type="button" class="copy-share">📋 Copiar resumo e link</button>
+      <a class="share-linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">in Abrir LinkedIn</a>
+    </div>
+    <div class="share-text">Testar agentes contra serviços de nuvem sem depender de uma conta real parece simples, mas revela uma diferença importante entre imitar respostas e reproduzir comportamentos.
+
+Leia o post completo: https://felvieira.github.io/blog/posts/2026-12-07-emulador-local-testar-agentes-programacao.html</div>
+  </section>
+
+  <footer class="post">
+    <span>7 de dezembro de 2026</span>
+    <span><a href="../">Todos os artigos</a> · <a href="https://links.felvieira.com.br/@felvieira.dev">Meus links</a></span>
+  </footer>
+</main>
+<script src="../assets/js/share.js"></script>
+</body>
+</html>
