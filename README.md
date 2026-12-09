@@ -13,6 +13,7 @@ Eu mando texto ou assunto pro Claude → ele gera HTML + imagens (via skill 17 f
 ## Posts
 
 <!-- BLOG_INDEX_START -->
+- **2026-12-09** — [Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana](posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html) (🇧🇷 PT)
 - **2026-12-07** — [O que um emulador local ensina sobre testar agentes de programação](posts/2026-12-07-emulador-local-testar-agentes-programacao.html) (🇧🇷 PT)
 - **2026-12-02** — [Agentes de IA precisam de uma fonte única para ferramentas e skills](posts/2026-12-02-fonte-unica-ferramentas-skills-agentes-ia.html) (🇧🇷 PT)
 - **2026-11-30** — [7 ferramentas de IA e desenvolvimento que entraram no meu radar](posts/2026-11-30-7-ferramentas-de-ia-e-desenvolvimento-que-entraram-no-meu-radar.html) (🇧🇷 PT)

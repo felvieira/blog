@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>try{const t=localStorage.getItem("felvieira-blog-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch{}</script>
+<title>Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana — felvieira's blog</title>
+<meta name="description" content="Sete ferramentas que entraram no meu radar: um roteador de modelos, sessões de agente portáteis, ícones, reset de senha em massa, MCP para casa, busca com SQL e mapas sem servidor. O que cada uma faz, para quem serve e minha leitura.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="../assets/css/post.css">
+<!-- SEO_START -->
+<link rel="canonical" href="https://felvieira.github.io/blog/posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html">
+<meta name="author" content="Felipe Vieira">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="felvieira&#39;s blog">
+<meta property="og:title" content="Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana">
+<meta property="og:description" content="Sete ferramentas que entraram no meu radar: um roteador de modelos, sessões de agente portáteis, ícones, reset de senha em massa, MCP para casa, busca com SQL e mapas sem servidor. O que cada uma faz, para quem serve e minha leitura.">
+<meta property="og:url" content="https://felvieira.github.io/blog/posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana">
+<meta name="twitter:description" content="Sete ferramentas que entraram no meu radar: um roteador de modelos, sessões de agente portáteis, ícones, reset de senha em massa, MCP para casa, busca com SQL e mapas sem servidor. O que cada uma faz, para quem serve e minha leitura.">
+<meta property="og:image" content="https://felvieira.github.io/blog/assets/images/2026-12-09-sete-ferramentas-roteador-sessoes-mapas-cover.png">
+<meta property="og:image:alt" content="Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana">
+<meta name="twitter:image" content="https://felvieira.github.io/blog/assets/images/2026-12-09-sete-ferramentas-roteador-sessoes-mapas-cover.png">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:author" content="https://links.felvieira.com.br/@felvieira.dev">
+<link rel="sitemap" type="application/xml" href="https://felvieira.github.io/blog/sitemap.xml">
+<meta name="google-adsense-account" content="ca-pub-7742549245155822">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://felvieira.github.io/blog/posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html#article","mainEntityOfPage":"https://felvieira.github.io/blog/posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html","url":"https://felvieira.github.io/blog/posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html","headline":"Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana","description":"Sete ferramentas que entraram no meu radar: um roteador de modelos, sessões de agente portáteis, ícones, reset de senha em massa, MCP para casa, busca com SQL e mapas sem servidor. O que cada uma faz, para quem serve e minha leitura.","inLanguage":"pt-BR","datePublished":"2026-12-09","author":{"@type":"Person","name":"Felipe Vieira","url":"https://links.felvieira.com.br/@felvieira.dev"},"image":["https://felvieira.github.io/blog/assets/images/2026-12-09-sete-ferramentas-roteador-sessoes-mapas-cover.png"],"isPartOf":{"@id":"https://felvieira.github.io/blog/#blog"}}</script>
+<script src="../assets/js/ads.js" defer></script>
+<!-- SEO_END -->
+</head>
+<body>
+<nav class="top" google-side-rail-overlap="false">
+  <a class="brand" href="../">felvieira's blog</a>
+  <a href="https://github.com/felvieira" style="margin-left:auto">GitHub</a>
+  <a class="nav-cta" href="https://github.com/felvieira/claude-skills-fv">Dev Team Kit</a>
+  <div class="theme-switch" role="group" aria-label="Escolher tema">
+    <button type="button" data-theme-choice="light">Claro</button>
+    <button type="button" data-theme-choice="dark">Escuro</button>
+  </div>
+</nav>
+
+<main class="wrap" google-side-rail-overlap="false">
+  <h1>Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana</h1>
+  <p class="meta">
+    <span class="author">Felipe Vieira</span>
+    <span>9 de dezembro de 2026</span>
+    <span class="tag">🇧🇷 Português</span>
+    <span class="tag">5 min de leitura</span>
+  </p>
+
+  <img src="../assets/images/2026-12-09-sete-ferramentas-roteador-sessoes-mapas-cover.png" alt="Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana — capa" width="1200" height="675" fetchpriority="high" style="width:100%; height:auto; border-radius:8px; margin: 24px 0 32px; border: 1px solid var(--border)">
+
+  <article>
+<p>Eu anoto ferramentas toda semana, e o filtro é simples: o que ela faz, para quem serve e qual é a minha leitura. Importante: o que segue vem de posts de terceiros que coloquei no radar. Não testei nenhuma delas, então quando eu opinar, é leitura minha a partir do post, não resultado de uso. Esta semana a lista tem sete itens, de ícones a mapas, passando por roteamento de modelos e memória de agentes.</p>
+
+<h2>1. SVG Icons</h2>
+<p><a href="https://svgicons.com">SVG Icons</a> apareceu num post do Ram Maheshwari (@rammcodes). É um buscador com mais de 320.000 ícones de 227 bibliotecas, entre elas Lucide, Tabler, Phosphor e Material Symbols. Dá para visualizar, personalizar, copiar o SVG e exportar em diferentes formatos.</p>
+<p>Serve para quem monta interface e perde tempo pulando de biblioteca em biblioteca atrás de um ícone que combine. Minha leitura: o valor está em buscar tudo num lugar só, em vez de abrir cinco sites. O cuidado que eu teria é com a consistência. Misturar ícones de bibliotecas diferentes no mesmo produto pode deixar o traço desigual, então vale escolher uma família e ficar nela. O post também não fala de licenças, e isso eu conferiria na biblioteca de origem antes de usar em algo comercial.</p>
+
+<h2>2. NVIDIA Switchyard</h2>
+<p>O <a href="https://www.linkedin.com/posts/alindnbrg_aiagents-codingagents-claudecode-share-7527832724234067968-rzeo/">NVIDIA Switchyard</a> veio num post do André Lindenberg (@alindnbrg). É um roteador local: o Sonnet cuida das edições de rotina e, quando o mesmo erro aparece duas vezes, o Opus assume os três pedidos seguintes, mantendo o cache de prompt aquecido. O projeto tem 3,5 mil estrelas e licença Apache-2.0.</p>
+<p>Serve para quem usa agentes de código e quer gastar o modelo mais forte só quando precisa. O que mais me chamou atenção é a tese do André: falha repetida é um sinal de dificuldade melhor do que a descrição da tarefa. Faz sentido para mim, porque descrição de tarefa engana e erro repetido é fato. O limite, pelo que o post mostra, é que a regra é bem específica: dois erros iguais e três pedidos com o modelo maior. Eu testaria para ver se esse número combina com o meu jeito de trabalhar antes de confiar nele.</p>
+
+<p><img src="../assets/images/2026-12-09-sete-ferramentas-roteador-sessoes-mapas-1-roteador-de-modelos.png" alt="Desvio ferroviário que encaminha o trabalho por um trilho leve ou por um trilho pesado, como um roteador de modelos" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>3. Atuin Threads</h2>
+<p>O <a href="https://www.linkedin.com/posts/alindnbrg_aiagents-agentmemory-opensource-share-7527720970040774656-2tmw/">Atuin Threads</a> também vem do André Lindenberg. Ele sincroniza, de forma criptografada, sessões de Claude Code, Codex, Pi, OpenCode e Omp entre máquinas. O comando <code>atuin resume</code> retoma a sessão em outra máquina e até em outro harness. O projeto tem 32,4 mil estrelas e licença MIT.</p>
+<p>Serve para quem alterna entre computadores ou entre agentes e odeia reexplicar o contexto. O detalhe que mais gostei no post: ele guarda a sessão inteira, com os becos sem saída, e não um resumo. Isso importa, porque o beco sem saída é justamente o que evita repetir o erro. Pelo que li, a captura é opt-in e o servidor de sync pode ser próprio, o que é um bom sinal para quem se preocupa com onde as conversas ficam. Meu cuidado seria avaliar o que entra nessas sessões antes de ligar a captura, já que sessão inteira pode carregar muita coisa.</p>
+
+<h2>4. Appwrite Auth</h2>
+<p>O <a href="https://appwrite.io/blog/post/announcing-force-password-reset">Appwrite Auth</a> ganhou o "force password reset", anunciado no blog do @appwrite. A função exige que usuários com senha existente a redefinam com um clique ou uma chamada de API, para responder mais rápido a possíveis vazamentos de senhas. Está disponível no Appwrite Cloud.</p>
+<p>Serve para quem tem usuários com senha e precisa de uma resposta rápida quando suspeita de vazamento. Minha leitura: é o tipo de recurso que você torce para nunca usar, mas agradece ter quando precisa. O limite é o que o anúncio informa: está no Appwrite Cloud, então quem roda por conta própria deve checar a disponibilidade antes de contar com isso.</p>
+
+<p><img src="../assets/images/2026-12-09-sete-ferramentas-roteador-sessoes-mapas-2-sessao-portatil.png" alt="Mala aberta com um caderno e um rastro de papel ligando duas mesas, como uma sessão de agente que viaja entre máquinas" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>5. ha-mcp</h2>
+<p>O <a href="https://www.linkedin.com/posts/alindnbrg_homeassistant-mcp-aiagents-share-7528363239680876544-2AbF/">ha-mcp</a> é um servidor MCP para o Home Assistant, destacado pelo André Lindenberg. Com ele, o Claude lê o trace de uma automação com defeito, acha o passo que falhou e o altera. São 86 ferramentas no Home Assistant, e um snapshot é salvo antes de cada edição para poder restaurar. O projeto tem 7,9 mil estrelas e licença MIT.</p>
+<p>Serve para quem tem automações em casa que quebram de forma chata de depurar. Gosto do snapshot antes de cada edição, porque deixar um agente mexer na casa sem volta seria arriscado. Mas aqui vai o ponto que eu sublinharia: as regras de aprovação existem, só que vêm desligadas. Se eu fosse testar, ligaria essas regras primeiro, antes de qualquer outra coisa.</p>
+
+<h2>6. txtai</h2>
+<p>O <a href="https://www.linkedin.com/posts/alindnbrg_knowledgegraphs-vectorsearch-rag-share-7528124599444742144-9JtV/">txtai</a> aparece no post do André Lindenberg com agentes e workflows com LLM que leem de um índice local, guardando vetores e tabelas SQL. O SQL ganha a função <code>similar()</code>, então uma consulta filtra por significado e por coluna de data. Com o grafo ligado, cada documento é ligado aos vizinhos mais próximos, e relações tipadas extraídas por LLM podem ser adicionadas. São 13,4 mil estrelas e licença Apache-2.0.</p>
+<p>Serve para quem monta RAG ou busca em documentos e não quer separar banco vetorial de banco relacional. Minha leitura: misturar significado e filtro de data na mesma consulta é prático, porque busca só por similaridade costuma trazer coisa velha. O cuidado é com o grafo: relações extraídas por LLM podem errar, então eu trataria isso como sugestão e não como verdade.</p>
+
+<p><img src="../assets/images/2026-12-09-sete-ferramentas-roteador-sessoes-mapas-3-mapa-sem-servidor.png" alt="Um mapa dobrado numa prateleira do qual se puxa só o quadrado necessário, como o Protomaps lendo tiles por range request" style="width:100%; height:auto; border-radius:8px; margin: 24px 0; border: 1px solid var(--border)"></p>
+
+<h2>7. Protomaps</h2>
+<p>O <a href="https://www.linkedin.com/posts/alindnbrg_gis-openstreetmap-maplibre-share-7528084335782940673-Z4st/">Protomaps</a> também veio do André Lindenberg. Ele distribui o mapa-múndi do OpenStreetMap como um arquivo PMTiles, hospedável em S3 ou R2, e o MapLibre lê cada tile por HTTP range request. Para um mapa base, dá para dispensar o servidor de tiles. São 3,1 mil estrelas, com código BSD-3 e dados ODbL.</p>
+<p>Serve para quem quer um mapa base sem manter servidor. É a ideia que mais me agrada nesta lista: um arquivo estático e pronto. O limite está no próprio post: o arquivo é somente leitura, então atualizar significa substituí-lo. E como os dados são ODbL, eu leria com calma as condições de atribuição antes de publicar.</p>
+
+<h2>Por onde eu começaria</h2>
+<p>Meu critério é prático: começo pelo que reduz uma dor que eu já sinto e que posso desfazer. Se você usa vários agentes, o Atuin Threads e o Switchyard atacam contexto e custo. Se tem automação em casa, o ha-mcp só depois de ligar as aprovações. Para quem trabalha com mapas, o Protomaps simplifica a infraestrutura. O resto entra conforme a necessidade. Lembrando: tudo aqui é leitura de post, e o teste de verdade vem depois.</p>
+  </article>
+
+  <section class="share-block">
+    <p class="share-label">📣 Gostou? Compartilha no LinkedIn</p>
+    <p class="share-hook">Sete ferramentas que entraram no meu radar: um roteador de modelos, sessões de agente portáteis, ícones, reset de senha em massa, MCP para casa, busca com SQL e mapas sem servidor. O que cada uma faz, para quem serve e minha leitura.</p>
+    <div class="share-actions">
+      <button type="button" class="copy-share">📋 Copiar resumo e link</button>
+      <a class="share-linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">in Abrir LinkedIn</a>
+    </div>
+    <div class="share-text">Sete ferramentas que entraram no meu radar: um roteador de modelos, sessões de agente portáteis, ícones, reset de senha em massa, MCP para casa, busca com SQL e mapas sem servidor. O que cada uma faz, para quem serve e minha leitura.
+
+Leia o post completo: https://felvieira.github.io/blog/posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html</div>
+  </section>
+
+  <footer class="post">
+    <span>9 de dezembro de 2026</span>
+    <span><a href="../">Todos os artigos</a> · <a href="https://links.felvieira.com.br/@felvieira.dev">Meus links</a></span>
+  </footer>
+</main>
+<script src="../assets/js/share.js"></script>
+</body>
+</html>
