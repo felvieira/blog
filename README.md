@@ -13,6 +13,7 @@ Eu mando texto ou assunto pro Claude → ele gera HTML + imagens (via skill 17 f
 ## Posts
 
 <!-- BLOG_INDEX_START -->
+- **2026-12-18** — [Quando o agente de IA vira operador: 7 pistas de identidade, revisão e rastreabilidade](posts/2026-12-18-agente-ia-operador-identidade-revisao-rastreabilidade.html) (🇧🇷 PT)
 - **2026-12-16** — [200 features entregues e o cliente ainda não consegue entrar no app](posts/2026-12-16-200-features-cliente-nao-consegue-entrar-no-app.html) (🇧🇷 PT)
 - **2026-12-14** — [Quando agentes ganham sandbox, rotas e freios: 7 sinais no radar de ferramentas](posts/2026-12-14-quando-agentes-ganham-sandbox-rotas-e-freios.html) (🇧🇷 PT)
 - **2026-12-09** — [Roteador de modelos, sessões portáteis e mapas sem servidor: 7 ferramentas que anotei esta semana](posts/2026-12-09-sete-ferramentas-roteador-sessoes-mapas.html) (🇧🇷 PT)
